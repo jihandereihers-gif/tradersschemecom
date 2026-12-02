@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trader Scheme.com — Prototype</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263852;--text:#eef4ff;--muted:#9fb0c8;--green:#39d3a1;--gold:#f4c66a;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#17304a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,20px);border-bottom:1px solid var(--line);position:sticky;top:0;background:#08111fee;backdrop-filter:blur(14px);z-index:5}
+.brand{font-weight:800;letter-spacing:.2px;font-size:19px}.brand span{color:var(--green)}nav{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:650}
+button:hover,.btn:hover{border-color:var(--green)}button.primary{background:var(--green);color:#06251d;border-color:var(--green)}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1120px;margin:0 auto;padding:38px 20px 70px}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;padding:34px 0 40px}
+.eyebrow{color:var(--green);font-weight:750;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.04;margin:12px 0 18px;letter-spacing:-1.8px}h2{font-size:25px;margin:0 0 14px}h3{margin:0 0 8px}
+p{color:var(--muted);margin:8px 0 16px}.hero-card,.card{background:linear-gradient(145deg,#14263c,#0e1a2b);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 40px #0002}
+.hero-card .big{font-size:34px;font-weight:800;color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:18px 0 30px}
+.card small,.muted{color:var(--muted)}.stat{font-size:27px;font-weight:800;margin:6px 0}
+section{margin:30px 0}.notice{border:1px solid #735c2d;background:#382d17;color:#ffe6ad;padding:14px 16px;border-radius:12px;margin:20px 0}.notice strong{color:#fff1c8}
+.danger{border-color:#713e49;background:#321c27;color:#ffd1d1}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button.active{border-color:var(--green);color:var(--green)}
+.panel{display:none}.panel.active{display:block}.row{display:flex;justify-content:space-between;gap:16px;align-items:center}.field{margin:13px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+input,select{width:100%;background:#091626;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.tag{display:inline-block;padding:4px 8px;border-radius:30px;background:#1e3d38;color:#9cf0d4;font-size:11px;font-weight:800}.tag.warn{background:#45391e;color:#ffdf93}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.calc{font-size:14px;color:var(--muted)}.calc strong{color:var(--text)}
+footer{border-top:1px solid var(--line);padding:25px max(5vw,20px);color:var(--muted);font-size:13px}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;padding-top:24px}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}main{padding-top:22px}table{font-size:13px}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;background:#091626;margin:6px 0 18px}.seg button{border:0;background:transparent}.seg button.active{background:var(--panel2);color:var(--green)}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 14px}.fgrid .wide{grid-column:span 2}.fgrid .full{grid-column:1/-1}
+textarea{width:100%;background:#091626;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.report{min-height:120px}.report h2{font-size:18px;margin:20px 0 6px;color:var(--green)}.report h2:first-child{margin-top:0}.report h3{font-size:15px;margin:14px 0 4px}.report p,.report li{color:#d6e1f2}.report ul{margin:6px 0 12px;padding-left:20px}.report code{background:#091626;padding:1px 5px;border-radius:5px}.report em{color:var(--muted)}
+.err{color:var(--red)}.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:r .8s linear infinite;vertical-align:-1px;margin-right:6px}@keyframes r{to{transform:rotate(1turn)}}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">TRADER <span>SCHEME</span><small style="color:#9fb0c8;font-weight:500"> .com</small></div>
+ <nav><button onclick="show('home')">Home</button><button onclick="show('platform')">Platform preview</button><button onclick="show('analyser')">Trade analyser</button><button onclick="show('fees')">Fee disclosure</button><button onclick="show('admin')">Admin demo</button></nav>
+</header>
+<main>
+<div class="notice danger"><strong>Prototype only — no real money is accepted.</strong> This demo does not connect to M-Pesa, a forex broker, or a trading account. Do not enter real personal, payment, or identity information.</div>
+<div id="home" class="panel active">
+ <div class="hero">
+  <div><div class="eyebrow">Forex information & platform concept</div><h1>Trade with clarity.<br><span style="color:var(--green)">Understand the risks.</span></h1>
+   <p>Trader Scheme.com is a prototype for a transparent forex-related service. Review the business model, fees and risks before any real service is launched.</p>
+   <button class="primary" onclick="show('fees')">View fee disclosure</button>
+  </div>
+  <div class="hero-card"><div class="eyebrow">Platform status</div><div class="big">DEMO</div><p>Simulated interface only</p><hr style="border:0;border-top:1px solid var(--line)"><div class="row"><span class="muted">Payments</span><strong>Disabled</strong></div><div class="row"><span class="muted">Trading</span><strong>Not connected</strong></div><div class="row"><span class="muted">Admin tools</span><strong>Sample data</strong></div></div>
+ </div>
+ <section><h2>Designed around transparency</h2><div class="grid">
+  <div class="card"><div class="eyebrow">01 / Disclosure</div><h3>Clear fees</h3><p>Show any proposed business fee and its effect on the amount before a customer makes a decision.</p></div>
+  <div class="card"><div class="eyebrow">02 / Risk</div><h3>No guaranteed returns</h3><p>Forex trading involves risk. Losses can occur, including loss of the full amount at risk.</p></div>
+  <div class="card"><div class="eyebrow">03 / Control</div><h3>Admin oversight</h3><p>Review sample customer requests and audit records in a non-payment demo dashboard.</p></div>
+ </div></section>
+</div>
+<div id="platform" class="panel">
+ <div class="eyebrow">Customer area / sample</div><h1 style="font-size:42px">Account overview</h1>
+ <p>This is sample data for interface testing, not a real customer account or trading balance.</p>
+ <div class="grid">
+  <div class="card"><small>Demo account balance</small><div class="stat">KES 0.00</div><span class="tag">Illustrative</span></div>
+  <div class="card"><small>Pending requests</small><div class="stat">0</div><span class="tag">No live requests</span></div>
+  <div class="card"><small>Trading status</small><div class="stat">Offline</div><span class="tag warn">Not connected</span></div>
+ </div>
+ <div class="split">
+  <div class="card"><h3>Deposit interface preview</h3><p>Live deposits are disabled until the business model, licences, client-fund arrangements and payment provider approval have been confirmed.</p>
+   <div class="field"><label>Example amount (KES)</label><input id="amount" type="number" min="1" placeholder="e.g. 1,000" oninput="calc()"></div>
+   <div class="calc" id="calculation">Enter an amount to see the illustrative fee breakdown.</div>
+   <button disabled title="Disabled in prototype">M-Pesa deposit unavailable</button>
+  </div>
+  <div class="card"><h3>Withdrawals</h3><p>Withdrawal requests and balances are not processed in this demo. A production service would need clear client-fund safeguards and an approved operational model.</p><button disabled>Withdrawals unavailable</button></div>
+ </div>
+</div>
+<div id="analyser" class="panel">
+ <div class="eyebrow">AI trade journal reviewer</div><h1 style="font-size:42px">Trade analyser</h1>
+ <p>Get feedback on a trade you have taken or planned, or on a whole trade history: risk-to-reward, position sizing, stop placement and discipline.</p>
+ <div class="notice"><strong>Educational review only — not financial advice.</strong> The analyser reviews your own trades. It does not give buy/sell signals, predict prices or guarantee results. Don't include personal or account login details.</div>
+ <div class="seg"><button id="mode-single" class="active" onclick="setMode('single')">Single trade</button><button id="mode-history" onclick="setMode('history')">Trade history</button></div>
+ <div class="split">
+  <form class="card" id="analyse-form" onsubmit="analyse(event)">
+   <div id="single-fields"><div class="fgrid">
+    <div class="field wide"><label>Currency pair *</label><input name="pair" placeholder="EUR/USD" list="pairs"><datalist id="pairs"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/KES</option><option>AUD/USD</option><option>USD/CAD</option><option>XAU/USD</option></datalist></div>
+    <div class="field wide"><label>Direction</label><select name="direction"><option>Buy</option><option>Sell</option></select></div>
+    <div class="field wide"><label>Entry price *</label><input name="entry" type="number" step="any" placeholder="1.08500"></div>
+    <div class="field wide"><label>Exit price</label><input name="exit" type="number" step="any" placeholder="Leave blank if open"></div>
+    <div class="field wide"><label>Stop-loss</label><input name="stopLoss" type="number" step="any"></div>
+    <div class="field wide"><label>Take-profit</label><input name="takeProfit" type="number" step="any"></div>
+    <div class="field"><label>Lot size</label><input name="lotSize" type="number" step="any" placeholder="0.10"></div>
+    <div class="field"><label>Timeframe</label><input name="timeframe" placeholder="H1"></div>
+    <div class="field wide"><label>Account balance</label><input name="accountBalance" type="number" step="any" placeholder="e.g. 1000"></div>
+    <div class="field full"><label>Notes / reasoning</label><textarea name="notes" rows="3" placeholder="Why did you take this trade? How did you manage it?"></textarea></div>
+   </div></div>
+   <div id="history-fields" style="display:none">
+    <div class="field"><label>Paste your trade history *</label><textarea name="history" rows="11" placeholder="date,pair,direction,entry,exit,stop,lots,profit
+2026-11-03,EUR/USD,buy,1.0850,1.0890,1.0820,0.10,40
+2026-11-04,GBP/USD,sell,1.2710,1.2755,1.2740,0.20,-90
+...or copy rows straight from your broker statement"></textarea><small class="muted">CSV, a broker export or plain text all work. Up to 20,000 characters.</small></div>
+    <div class="field"><label>Starting account balance (optional)</label><input name="historyBalance" type="number" step="any"></div>
+   </div>
+   <div class="field"><label>Account currency</label><select name="accountCurrency"><option>USD</option><option>KES</option><option>EUR</option><option>GBP</option></select></div>
+   <div class="row"><button class="primary" id="analyse-btn" type="submit">Analyse</button><button type="button" onclick="loadExample()">Load example</button></div>
+  </form>
+  <div class="card"><div class="row"><h3>Analysis</h3><span class="tag warn">Educational</span></div>
+   <div class="report" id="report"><p>Fill in the form and press <strong>Analyse</strong> to get a review.</p></div>
+  </div>
+ </div>
+</div>
+<div id="fees" class="panel">
+ <div class="eyebrow">Important customer information</div><h1 style="font-size:42px">Fee & risk disclosure</h1>
+ <div class="notice danger"><strong>Proposed 50% deposit deduction:</strong> This is shown for transparency and discussion only. It is not a recommendation, legal approval, or confirmation that this fee structure is permitted.</div>
+ <div class="card">
+  <h3>Illustrative fee calculator</h3><p>For example, if a proposed 50% business fee were applied to a KES 1,000 payment:</p>
+  <div class="split"><div><small>Payment amount</small><div class="stat">KES 1,000</div></div><div><small>Proposed fee (50%)</small><div class="stat" style="color:var(--gold)">KES 500</div></div></div>
+  <hr style="border:0;border-top:1px solid var(--line)"><div class="row"><span>Remaining amount</span><strong>KES 500</strong></div>
+  <p class="calc">This arithmetic example does not mean the remaining amount is invested, protected, or available for withdrawal. The exact legal and commercial nature of the charge must be reviewed and explained in a customer agreement before any launch.</p>
+ </div>
+ <section class="card"><h3>Forex risk statement</h3><p>Forex and contracts-for-difference trading can be highly risky. Prices can move quickly, leverage can magnify losses, and customers may lose some or all of the funds they put at risk. Past performance does not guarantee future results. No profit or return is guaranteed by this prototype.</p></section>
+ <section class="card"><h3>Regulatory status</h3><p>Trader Scheme.com does not claim to be licensed or approved by the Capital Markets Authority (CMA). Do not advertise brokerage, money-management, account-handling or investment services to Kenyan customers until the required permissions and structure have been confirmed with the CMA and qualified Kenyan counsel.</p></section>
+</div>
+<div id="admin" class="panel">
+ <div class="eyebrow">Restricted area / interface demo</div><h1 style="font-size:42px">Admin dashboard</h1><p>Sample management screen. It has no real authentication and must not be used to store customer information.</p>
+ <div class="grid">
+  <div class="card"><small>Registered users</small><div class="stat">12</div></div>
+  <div class="card"><small>Deposit requests</small><div class="stat">0</div></div>
+  <div class="card"><small>Withdrawal requests</small><div class="stat">0</div></div>
+ </div>
+ <div class="card"><div class="row"><h3>Recent activity</h3><span class="tag warn">Sample records</span></div>
+  <table><thead><tr><th>Reference</th><th>Activity</th><th>Amount</th><th>Status</th></tr></thead>
+  <tbody><tr><td>DEMO-001</td><td>Test user registered</td><td>—</td><td><span class="tag">Demo</span></td></tr><tr><td>DEMO-002</td><td>Payment flow test</td><td>KES 0</td><td><span class="tag warn">Disabled</span></td></tr></tbody></table>
+ </div>
+ <div class="notice">For a real admin portal, add secure server-side authentication, role-based permissions, audit logs, data encryption, privacy notices, and independent security testing. Never rely on a front-end-only password check.</div>
+</div>
+</main>
+<footer>© 2026 Trader Scheme.com — Prototype. Not a broker, investment manager, payment service or offer to invest. No real deposits or withdrawals.</footer>
+<script>
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function calc(){const n=Number(document.getElementById('amount').value);const out=document.getElementById('calculation');if(!n||n<0){out.textContent='Enter an amount to see the illustrative fee breakdown.';return}const fee=n*.5;out.innerHTML='Proposed business fee (50%): <strong>KES '+fee.toLocaleString('en-KE',{maximumFractionDigits:2})+'</strong><br>Remaining amount: <strong>KES '+(n-fee).toLocaleString('en-KE',{maximumFractionDigits:2})+'</strong><br><small>Illustration only. No payment is made or recorded.</small>'}
+let mode='single';
+function setMode(m){mode=m;document.getElementById('mode-single').classList.toggle('active',m==='single');document.getElementById('mode-history').classList.toggle('active',m==='history');document.getElementById('single-fields').style.display=m==='single'?'':'none';document.getElementById('history-fields').style.display=m==='history'?'':'none'}
+function loadExample(){const f=document.getElementById('analyse-form');if(mode==='single'){Object.entries({pair:'EUR/USD',direction:'Buy',entry:1.085,exit:1.0832,stopLoss:1.0795,takeProfit:1.092,lotSize:0.5,timeframe:'H1',accountBalance:1000,notes:'Bought the breakout above yesterday\'s high. Moved my stop lower once when price dipped, then closed early because I got nervous.'}).forEach(([k,v])=>f.elements[k].value=v)}else{f.elements.history.value='date,pair,direction,entry,exit,stop,lots,profit_usd\n2026-11-02,EUR/USD,buy,1.0850,1.0890,1.0820,0.10,40\n2026-11-03,GBP/USD,sell,1.2710,1.2755,1.2740,0.20,-90\n2026-11-03,GBP/USD,sell,1.2760,1.2790,1.2785,0.40,-120\n2026-11-05,USD/JPY,buy,149.20,149.85,148.90,0.10,43\n2026-11-06,EUR/USD,sell,1.0880,1.0861,1.0900,0.10,19\n2026-11-07,XAU/USD,buy,1995.0,1981.0,1985.0,0.05,-70';f.elements.historyBalance.value=1000}}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function inline(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g,'$1<em>$2</em>').replace(/_([^_]+)_/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>')}
+function md(src){let html='',list=null;const close=()=>{if(list){html+='</'+list+'>';list=null}};for(const raw of src.split('\n')){const l=raw.trimEnd();let m;if(m=l.match(/^#{1,2}\s+(.*)/)){close();html+='<h2>'+inline(m[1])+'</h2>'}else if(m=l.match(/^#{3,6}\s+(.*)/)){close();html+='<h3>'+inline(m[1])+'</h3>'}else if(m=l.match(/^\s*[-*]\s+(?:\[[ x]\]\s*)?(.*)/)){if(list!=='ul'){close();html+='<ul>';list='ul'}html+='<li>'+inline(m[1])+'</li>'}else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=='ol'){close();html+='<ol>';list='ol'}html+='<li>'+inline(m[1])+'</li>'}else if(!l.trim()){close()}else{close();html+='<p>'+inline(l)+'</p>'}}close();return html}
+async function analyse(e){e.preventDefault();const f=e.target,btn=document.getElementById('analyse-btn'),out=document.getElementById('report');const v=n=>f.elements[n].value;let body;
+ if(mode==='single'){if(!v('pair').trim()||v('entry')===''){out.innerHTML='<p class="err">Enter at least a currency pair and an entry price.</p>';return}body={mode,trade:{pair:v('pair'),direction:v('direction'),entry:v('entry'),exit:v('exit'),stopLoss:v('stopLoss'),takeProfit:v('takeProfit'),lotSize:v('lotSize'),timeframe:v('timeframe'),accountBalance:v('accountBalance'),accountCurrency:v('accountCurrency'),notes:v('notes')}}}
+ else{if(!v('history').trim()){out.innerHTML='<p class="err">Paste at least one trade into the history box.</p>';return}body={mode,history:v('history'),accountBalance:v('historyBalance'),accountCurrency:v('accountCurrency')}}
+ btn.disabled=true;btn.innerHTML='<span class="spin"></span>Analysing…';out.innerHTML='<p class="muted"><span class="spin"></span>Reviewing your '+(mode==='single'?'trade':'trade history')+'…</p>';
+ try{const res=await fetch('/api/analyse-trade',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!res.ok){let msg='Something went wrong. Please try again.';try{msg=(await res.json()).error||msg}catch{}throw new Error(msg)}
+  const reader=res.body.getReader(),dec=new TextDecoder();let text='';for(;;){const{done,value}=await reader.read();if(done)break;text+=dec.decode(value,{stream:true});out.innerHTML=md(text)}
+  if(!text.trim())throw new Error('No analysis was returned. Please try again.')}
+ catch(err){out.innerHTML='<p class="err">'+esc(err.message||String(err))+'</p>'}
+ finally{btn.disabled=false;btn.textContent='Analyse'}}
+</script>
+</body></html>
